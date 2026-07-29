@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#201a17" />
+  <meta name="description" content="A 20-item formative diagnostic assessment for Grade 11 creative arts students." />
+  <title>The Creative Gallery | Diagnostic Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="museum-header">
+    <a class="brand" href="#" aria-label="The Creative Gallery home">
+      <span class="brand-mark">CG</span>
+      <span><strong>The Creative Gallery</strong><small>Grade 11 Diagnostic Exhibition</small></span>
+    </a>
+    <button id="soundToggle" class="icon-button" type="button" aria-pressed="true" aria-label="Turn sound off">
+      <span id="soundIcon" aria-hidden="true">♪</span>
+      <span id="soundLabel">Sound on</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="welcomeScreen" class="screen welcome-screen active" aria-labelledby="welcomeTitle">
+      <div class="welcome-copy">
+        <p class="eyebrow">Exhibition No. 01 · Prior Knowledge</p>
+        <h1 id="welcomeTitle">Enter the gallery<br><em>of creative ideas.</em></h1>
+        <p class="lede">Explore 20 works, forms, and ideas from the arts. This is a diagnostic—not a graded exam—so answer based on what you already know.</p>
+        <div class="museum-notes" aria-label="Assessment details">
+          <span><strong>20</strong> gallery stops</span>
+          <span><strong>1</strong> question at a time</span>
+          <span><strong>1</strong> attempt on this device</span>
+        </div>
+      </div>
+
+      <form id="entryForm" class="entry-card">
+        <div class="frame-corners" aria-hidden="true"></div>
+        <p class="object-label">Visitor registration</p>
+        <h2>Your gallery pass</h2>
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="80" placeholder="e.g., Juan Dela Cruz" required />
+        <label for="section">Section</label>
+        <input id="section" name="section" type="text" maxlength="50" placeholder="e.g., 11 – Pathway 5" required />
+        <label class="honor-check">
+          <input id="attemptCheck" type="checkbox" required />
+          <span>I understand that I have only one attempt on this device.</span>
+        </label>
+        <button class="primary-button" type="submit">Begin the gallery tour <span aria-hidden="true">→</span></button>
+        <p id="entryError" class="form-error" role="alert"></p>
+      </form>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="arch arch-one"><span></span></div>
+        <div class="arch arch-two"><span></span></div>
+        <div class="art-block block-red"></div>
+        <div class="art-block block-blue"></div>
+        <div class="art-orbit"></div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen" aria-labelledby="questionText">
+      <div class="quiz-topline">
+        <div>
+          <p class="eyebrow">Gallery tour in progress</p>
+          <p id="visitorBadge" class="visitor-badge"></p>
+        </div>
+        <div class="progress-copy"><span id="questionNumber">01</span> / 20</div>
+      </div>
+
+      <div class="progress-track" aria-label="Assessment progress">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <article class="question-stage">
+        <div class="question-art" aria-hidden="true">
+          <span id="questionGlyph">VA</span>
+          <div class="question-frame"></div>
+        </div>
+        <div class="question-content">
+          <p id="topicLabel" class="object-label"></p>
+          <h2 id="questionText"></h2>
+          <div id="optionsList" class="options-list" role="radiogroup" aria-labelledby="questionText"></div>
+          <div class="question-actions">
+            <p id="selectionHint" aria-live="polite">Select the response that best answers the question.</p>
+            <button id="nextButton" class="primary-button" type="button" disabled>Next gallery stop <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen" aria-labelledby="resultTitle">
+      <div class="result-hero">
+        <div>
+          <p class="eyebrow">Tour complete · Diagnostic record</p>
+          <h1 id="resultTitle">Your creative<br><em>knowledge portrait.</em></h1>
+          <p id="resultMessage" class="lede"></p>
+        </div>
+        <div class="score-medallion" aria-label="Assessment score">
+          <span id="scoreValue">0</span>
+          <small>out of 20</small>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="downloadButton" class="primary-button" type="button">Download score sheet <span aria-hidden="true">↓</span></button>
+        <button id="reviewToggle" class="secondary-button" type="button" aria-expanded="false">View answer gallery</button>
+      </div>
+
+      <section id="reviewSection" class="review-section" hidden aria-labelledby="reviewTitle">
+        <div class="review-heading">
+          <div>
+            <p class="eyebrow">Curator’s notes</p>
+            <h2 id="reviewTitle">Answer gallery</h2>
+          </div>
+          <div class="review-key"><span class="dot correct"></span> Correct <span class="dot incorrect"></span> Review</div>
+        </div>
+        <p class="review-intro">All correct answers are shown below. Items marked “Review” are the questions you answered incorrectly.</p>
+        <div id="reviewList" class="review-list"></div>
+        <div class="sources-card">
+          <strong>Reference notes for the Philippine laws</strong>
+          <p>Republic Act No. 11904 is the Philippine Creative Industries Development Act. Republic Act No. 8293 is the Intellectual Property Code of the Philippines, as amended. Copyright protection for eligible original works begins upon creation; registration or “poor man’s copyright” is not what creates the right.</p>
+          <a href="https://lawphil.net/statutes/repacts/ra2022/ra_11904_2022.html" target="_blank" rel="noopener">RA 11904</a>
+          <a href="https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html" target="_blank" rel="noopener">RA 8293</a>
+          <a href="https://www.ipophil.gov.ph/copyright/" target="_blank" rel="noopener">IPOPHL Copyright Guide</a>
+        </div>
+      </section>
+    </section>
+
+    <section id="lockedScreen" class="screen locked-screen" aria-labelledby="lockedTitle">
+      <div class="locked-card">
+        <p class="eyebrow">Gallery record found</p>
+        <h1 id="lockedTitle">Your tour is already complete.</h1>
+        <p id="lockedMessage" class="lede"></p>
+        <div class="result-actions">
+          <button id="lockedDownloadButton" class="primary-button" type="button">Download score sheet again <span aria-hidden="true">↓</span></button>
+          <button id="lockedReviewButton" class="secondary-button" type="button">View saved results</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Formative Diagnostic Assessment</span>
+    <span>Creative Arts · Grade 11</span>
+  </footer>
+
+  <canvas id="scoreCanvas" width="1600" height="1000" hidden></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
